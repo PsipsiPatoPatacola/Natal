@@ -3,148 +3,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8e1018">
-<title>Natal da Sarah ♡</title>
+<meta name="theme-color" content="#123f2b">
+<title>Um Natal para Sarah ♡</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif}
-body{min-height:100svh;overflow:hidden;background:#145d39;color:#fff}
+  * { box-sizing: border-box; }
 
-/* FUNDO CONTÍNUO: as fotos se misturam pelas bordas, sem quadros */
-.background{position:fixed;inset:0;z-index:0;overflow:hidden;isolation:isolate;background:
- radial-gradient(ellipse at 50% 50%,rgba(161,12,25,.88) 0%,rgba(145,10,24,.76) 30%,rgba(145,10,24,.22) 57%,transparent 73%),
- radial-gradient(ellipse at 8% 8%,#08713e 0%,#12623b 52%,transparent 76%),
- radial-gradient(ellipse at 94% 8%,#08713e 0%,#12623b 50%,transparent 76%),
- radial-gradient(ellipse at 7% 95%,#08713e 0%,#12623b 52%,transparent 76%),
- radial-gradient(ellipse at 95% 95%,#08713e 0%,#12623b 52%,transparent 76%),#17623b}
-.photo{position:absolute;display:block;object-fit:cover;opacity:.99;filter:saturate(1.08) contrast(1.02);pointer-events:none;
- /* máscara suave: apaga as bordas para a imagem se fundir ao cenário */
- -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 62%,rgba(0,0,0,.48) 79%,transparent 100%);
- mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 62%,rgba(0,0,0,.48) 79%,transparent 100%)}
-.photo.tl{left:-8%;top:-9%;width:59%;height:59%;object-position:center 42%}
-.photo.tr{right:-8%;top:-9%;width:61%;height:59%;object-position:center 43%}
-.photo.bl{left:-9%;bottom:-10%;width:61%;height:60%;object-position:center 47%}
-.photo.br{right:-9%;bottom:-10%;width:62%;height:62%;object-position:center 42%}
-/* Mancha natalina larga e difusa — não forma uma coluna */
-.red-center{position:absolute;inset:0;z-index:1;pointer-events:none;background:
- radial-gradient(ellipse 57% 74% at 50% 51%,rgba(174,9,25,.70) 0%,rgba(155,8,22,.52) 39%,rgba(151,8,21,.18) 66%,transparent 100%),
- linear-gradient(125deg,transparent 0 37%,rgba(183,13,28,.20) 45%,rgba(183,13,28,.18) 56%,transparent 65%)}
-.tint{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 34%,rgba(7,18,10,.16) 100%)}
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+  }
 
-/* Neve pequena e brilhante */
-.snow{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.snow span{position:absolute;top:-10vh;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #e9fbff;opacity:0;animation:fall linear infinite,twinkle ease-in-out infinite alternate}
-@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.8}100%{transform:translateY(112vh) translateX(25px) rotate(180deg);opacity:0}}
-@keyframes twinkle{from{filter:brightness(.65)}to{filter:brightness(1.6)}}
+  body {
+    min-height: 100svh;
+    overflow-x: hidden;
+    color: #fff;
+    background: #123f2b;
+  }
 
-/* Floco central */
-.open-screen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
-.open-button{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:12px 24px;text-shadow:0 0 9px #fff,0 0 23px #69dfff}
-.snowflake{font-size:clamp(100px,17vw,165px);line-height:1;filter:drop-shadow(0 0 8px #b9f5ff) drop-shadow(0 0 22px #46cfff);animation:glow 2s ease-in-out infinite}
-.open-word{font-size:clamp(30px,4vw,43px);font-weight:800;letter-spacing:.5px}
-@keyframes glow{50%{transform:scale(1.07);filter:brightness(1.35) drop-shadow(0 0 24px #58dfff)}}
-.open-screen.leaving .snowflake{animation:flake-down 1.2s ease-in forwards}
-.open-screen.leaving .open-word{opacity:0;transition:opacity .25s}
-@keyframes flake-down{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(70vh) rotate(180deg) scale(.35);opacity:0}}
-body.opened .open-screen{opacity:0;visibility:hidden;pointer-events:none}
+  /* Fundo formado pelas quatro imagens originais */
+  .fundo {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    overflow: hidden;
+  }
 
-/* Cartão */
-.card-wrap{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:24px 14px;pointer-events:none}
-.card{position:relative;width:min(545px,94vw);max-height:min(78svh,680px);overflow:auto;padding:29px 28px 22px;text-align:center;border:3px solid #ff4548;border-radius:23px;background:linear-gradient(145deg,rgba(35,4,7,.96),rgba(54,5,8,.95));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 13px #ff4242,0 0 28px rgba(255,20,32,.9),inset 0 0 22px rgba(255,40,45,.12);transform:translateY(115vh);opacity:0;transition:transform 1.05s cubic-bezier(.18,.78,.22,1),opacity .65s;scrollbar-width:thin;scrollbar-color:#e84a4d transparent;pointer-events:auto}
-.card:before{content:"";position:absolute;top:-5px;left:12px;right:12px;height:17px;background:#fffaf0;border-radius:50%;filter:drop-shadow(0 2px 2px #9b171c);clip-path:polygon(0 45%,5% 20%,10% 43%,16% 12%,23% 43%,31% 15%,39% 43%,48% 10%,56% 42%,64% 13%,72% 44%,80% 12%,88% 42%,95% 17%,100% 40%,100% 100%,0 100%)}
-.card:after{content:"❄                         ❄";white-space:pre;position:absolute;left:10px;right:10px;top:43%;font-size:18px;color:#fff;text-shadow:0 0 8px #fff;pointer-events:none;opacity:.9}
-.card p{font-size:clamp(15px,1.6vw,18px);line-height:1.42;margin:8px 0 14px}
-.card .quote{color:#ff6576;font-weight:800}
-.card .proposal{font-size:clamp(19px,2vw,24px);color:#ff526c;font-weight:800;margin:12px 0 6px}
-.card .question{font-size:clamp(22px,2.2vw,28px);color:#ff4770;font-weight:800;margin:12px 0 0}
-body.opened .card{transform:translateY(0);opacity:1}
-body.opened .card-wrap{pointer-events:auto}
+  .fundo img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    filter: saturate(1.08);
+  }
 
-/* Árvore discreta; mensagem secreta somente depois do clique */
-.tree-button{position:fixed;right:12px;bottom:9px;z-index:8;border:0;background:transparent;padding:0;font-size:clamp(43px,6vw,64px);line-height:1;cursor:pointer;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8));-webkit-tap-highlight-color:transparent}
-.secret{position:fixed;right:16px;bottom:82px;z-index:9;width:min(235px,65vw);padding:17px 15px;border:2px solid #ff303b;border-radius:23px;background:rgba(25,2,5,.96);box-shadow:0 0 13px #ff303b,0 0 24px rgba(255,20,30,.75);text-align:center;font-size:clamp(13px,1.4vw,16px);font-weight:800;line-height:1.35;opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:.25s}
-.secret:after{content:"";position:absolute;right:22px;bottom:-12px;width:20px;height:20px;background:#190205;border-right:2px solid #ff303b;border-bottom:2px solid #ff303b;transform:rotate(45deg)}
-.secret.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  .fundo img:nth-child(1) { object-position: center 42%; }
+  .fundo img:nth-child(2) { object-position: center 48%; }
+  .fundo img:nth-child(3) { object-position: center 45%; }
+  .fundo img:nth-child(4) { object-position: center 40%; }
 
-@media(max-width:650px){
- .photo.tl{left:-17%;top:-8%;width:83%;height:57%;object-position:center 42%}
- .photo.tr{right:-17%;top:-8%;width:84%;height:57%;object-position:center 43%}
- .photo.bl{left:-18%;bottom:-10%;width:85%;height:59%;object-position:center 47%}
- .photo.br{right:-18%;bottom:-10%;width:86%;height:61%;object-position:center 42%}
- .red-center{background:
-  radial-gradient(ellipse 83% 67% at 50% 50%,rgba(174,9,25,.48) 0%,rgba(155,8,22,.34) 40%,rgba(151,8,21,.10) 68%,transparent 100%),
-  linear-gradient(125deg,transparent 0 34%,rgba(183,13,28,.13) 45%,rgba(183,13,28,.12) 56%,transparent 68%)}
- .open-screen{align-items:center}
- .snowflake{font-size:clamp(90px,24vw,135px)}
- .card-wrap{padding:18px 12px 62px}
- .card{width:min(540px,96vw);max-height:76svh;padding:25px 17px 18px;border-radius:20px}
- .card p{font-size:clamp(14px,3.8vw,17px);line-height:1.36;margin:7px 0 10px}
- .card .proposal{font-size:clamp(18px,4.8vw,22px)}
- .card .question{font-size:22px}
- .tree-button{right:8px;bottom:7px;font-size:48px}
- .secret{right:12px;bottom:69px;width:min(210px,62vw);font-size:12px;padding:13px 11px}
-}
-@media(max-height:650px){.card-wrap{padding-top:12px}.card{max-height:82svh;padding-top:22px}.card p{line-height:1.28;margin:6px 0 8px}}
+  /* Une visualmente as imagens e melhora a leitura */
+  .fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(15, 20, 14, .10), rgba(7, 20, 13, .38)),
+      linear-gradient(135deg, rgba(9, 75, 43, .20), rgba(120, 0, 0, .20));
+    pointer-events: none;
+  }
+
+  .camada {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: rgba(10, 18, 12, .17);
+    pointer-events: none;
+  }
+
+  /* Pequenos brilhos discretos no cenário */
+  .brilho {
+    position: fixed;
+    z-index: -1;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff8d8;
+    box-shadow: 0 0 9px 3px rgba(255, 255, 220, .55);
+    opacity: .75;
+    animation: piscar 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .brilho:nth-of-type(1) { top: 13%; left: 12%; }
+  .brilho:nth-of-type(2) { top: 25%; right: 16%; animation-delay: .7s; }
+  .brilho:nth-of-type(3) { bottom: 24%; left: 21%; animation-delay: 1.2s; }
+  .brilho:nth-of-type(4) { bottom: 15%; right: 30%; animation-delay: .3s; }
+  .brilho:nth-of-type(5) { top: 48%; left: 5%; animation-delay: 1.6s; }
+
+  @keyframes piscar {
+    from { opacity: .25; transform: scale(.65); }
+    to { opacity: .95; transform: scale(1.45); }
+  }
+
+  .inicio {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 5;
+    transition: opacity .7s ease, visibility .7s ease;
+  }
+
+  .botao-abrir {
+    border: 0;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 20px;
+    text-shadow: 0 0 10px #baf4ff, 0 0 25px #7deaff, 0 2px 4px #153c4a;
+    animation: flocoBrilha 2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .simbolo-neve {
+    font-family: Arial, sans-serif;
+    font-size: clamp(76px, 19vw, 130px);
+    line-height: .95;
+    filter: drop-shadow(0 0 8px #b9f4ff) drop-shadow(0 0 19px #6edfff);
+  }
+
+  .palavra-abra {
+    font-family: Arial, sans-serif;
+    font-size: clamp(25px, 6vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  @keyframes flocoBrilha {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.07); filter: brightness(1.3); }
+  }
+
+  .inicio.saindo {
+    pointer-events: none;
+  }
+
+  .inicio.saindo .botao-abrir {
+    animation: neveDesce 1.15s cubic-bezier(.45, 0, .8, .35) forwards;
+  }
+
+  @keyframes neveDesce {
+    0% { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+    65% { opacity: 1; }
+    100% { transform: translateY(65vh) rotate(160deg) scale(.45); opacity: 0; }
+  }
+
+  .cartao-area {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 15px 80px;
+    pointer-events: none;
+  }
+
+  .cartao {
+    width: min(590px, 100%);
+    max-height: min(78svh, 760px);
+    overflow-y: auto;
+    padding: 28px 25px 25px;
+    color: #fffaf0;
+    text-align: center;
+    background:
+      linear-gradient(rgba(43, 5, 8, .94), rgba(35, 5, 8, .94));
+    border: 2px solid #e63b39;
+    border-radius: 25px;
+    box-shadow:
+      0 0 0 4px rgba(255, 235, 205, .28),
+      0 0 22px rgba(255, 45, 45, .8),
+      inset 0 0 22px rgba(255, 70, 55, .14);
+    transform: translateY(120vh);
+    opacity: 0;
+    transition:
+      transform 1.05s cubic-bezier(.18, .78, .22, 1),
+      opacity .7s ease;
+    pointer-events: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c83a35 transparent;
+  }
+
+  .cartao::before {
+    content: "❄";
+    display: block;
+    color: #fff;
+    font-size: 27px;
+    margin: -7px 0 9px;
+    text-shadow: 0 0 10px #b9f4ff;
+  }
+
+  .cartao h1 {
+    margin: 0 0 17px;
+    color: #ff7774;
+    font-size: clamp(23px, 5vw, 31px);
+  }
+
+  .cartao p {
+    margin: 0 0 14px;
+    font-size: clamp(16px, 3.8vw, 19px);
+    line-height: 1.48;
+  }
+
+  .cartao .pedido {
+    color: #ff777e;
+    font-size: clamp(19px, 4.5vw, 25px);
+    font-weight: bold;
+    line-height: 1.3;
+  }
+
+  .cartao .final {
+    margin: 17px 0 0;
+    color: #ff777e;
+    font-size: clamp(23px, 5vw, 29px);
+    font-weight: bold;
+  }
+
+  body.aberto .cartao {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  body.aberto .cartao-area {
+    pointer-events: auto;
+  }
+
+  body.aberto .inicio {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Árvore discreta: não há texto indicando que é um botão */
+  .arvore-secreta {
+    position: fixed;
+    right: max(13px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 8;
+    width: 58px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 55px;
+    line-height: 1;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.75));
+    transition: transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .arvore-secreta:active { transform: scale(.88); }
+
+  .segredo-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+
+  .segredo-fundo.visivel {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .segredo {
+    position: relative;
+    width: min(390px, 100%);
+    padding: 27px 22px;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: clamp(20px, 5vw, 25px);
+    font-weight: 800;
+    line-height: 1.4;
+    background: linear-gradient(145deg, #3b080b, #160608);
+    border: 2px solid #ff3434;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 35, 35, .8);
+    animation: aparecer .35s ease both;
+  }
+
+  .fechar-segredo {
+    position: absolute;
+    top: 5px;
+    right: 11px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  @keyframes aparecer {
+    from { transform: scale(.82); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .fundo { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .fundo img { min-height: 0; }
+    .cartao-area { padding: 16px 12px 75px; }
+    .cartao { max-height: 78svh; padding: 23px 17px 21px; border-radius: 21px; }
+    .arvore-secreta { width: 50px; height: 62px; font-size: 48px; }
+  }
+
+  @media (max-height: 650px) {
+    .cartao { max-height: 82svh; padding-top: 17px; padding-bottom: 17px; }
+    .cartao p { line-height: 1.35; margin-bottom: 10px; }
+  }
 </style>
 </head>
+
 <body>
-<div class="background" aria-hidden="true">
- <img class="photo tl" src="natal.jpg" alt="">
- <img class="photo tr" src="natal3.jpg" alt="">
- <img class="photo bl" src="natal2.jpg" alt="">
- <img class="photo br" src="natal4.jpg" alt="">
- <div class="red-center"></div>
-</div>
-<div class="tint"></div>
-<div class="snow" id="snow" aria-hidden="true"></div>
-<audio id="music" src="musicanatal.m4a" loop preload="auto"></audio>
+  <div class="fundo" aria-hidden="true">
+    <img src="natal.jpg" alt="">
+    <img src="natal2.jpg" alt="">
+    <img src="natal3.jpg" alt="">
+    <img src="natal4.jpg" alt="">
+  </div>
+  <div class="camada" aria-hidden="true"></div>
 
-<section class="open-screen" id="openScreen">
- <button class="open-button" id="openButton" type="button" aria-label="Abrir mensagem">
-  <span class="snowflake">❄️</span><span class="open-word">Abra</span>
- </button>
-</section>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
 
-<section class="card-wrap" aria-live="polite">
- <article class="card">
-  <p>A meta é fazer com que você esteja com um semblante tão bom, mas tão bom, que quando alguma pessoa perguntar por que vc é assim, outras pessoas saberem a resposta: <span class="quote">"Ela casou".</span></p>
-  <p>Todos os dias irei te fazer super feliz, irei buscar água para você de madrugada e esperarei você notar que eu deitei na cama sem ligar o ventilador.</p>
-  <p class="proposal">Então casa comigo Sarah Isabel,</p>
-  <p>vamos ter a Diana primeiramente. Prometo te dar todas as batatas temperadas que você quiser, como também prometo deixar vc ser a conchinha menor (as vezes).</p>
-  <p class="question">♡ O que me diz? ♡</p>
- </article>
-</section>
+  <audio id="musica" src="musicanatal.m4a" loop preload="auto"></audio>
 
-<button class="tree-button" id="treeButton" type="button" aria-label="Árvore de Natal">🎄</button>
-<div class="secret" id="secret" role="status">DEIXA EU IR DIA 24 PARA PASSARMOS NATAL FUDENDO E ANO NOVO TRANSANDOOOOOO</div>
+  <main>
+    <section class="inicio" id="inicio">
+      <button class="botao-abrir" id="abrir" type="button" aria-label="Abrir mensagem de Natal">
+        <span class="simbolo-neve">❄️</span>
+        <span class="palavra-abra">Abra</span>
+      </button>
+    </section>
+
+    <section class="cartao-area" aria-live="polite">
+      <article class="cartao" id="cartao">
+        <h1>Feliz Natal ❤️</h1>
+
+        <p>
+          A meta é fazer com que você esteja com um semblante tão bom, mas tão bom,
+          que quando alguma pessoa perguntar por que vc é assim, outras pessoas
+          saberem a resposta: "Ela casou".
+        </p>
+
+        <p>
+          Todos os dias irei te fazer super feliz, irei buscar água para você de
+          madrugada e esperarei você notar que eu deitei na cama sem ligar o ventilador.
+        </p>
+
+        <p class="pedido">
+          Então casa comigo Sarah Isabel, vamos ter a Diana primeiramente.
+        </p>
+
+        <p>
+          Prometo te dar todas as batatas temperadas que você quiser, como também
+          prometo deixar vc ser a conchinha menor (as vezes).
+        </p>
+
+        <p class="final">O que me diz? ❤️</p>
+      </article>
+    </section>
+  </main>
+
+  <button class="arvore-secreta" id="arvore" type="button" aria-label="Árvore de Natal">🎄</button>
+
+  <div class="segredo-fundo" id="segredoFundo" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="segredo">
+      <button class="fechar-segredo" id="fecharSegredo" type="button" aria-label="Fechar">×</button>
+      DEIXA EU IR DIA 24 PARA PASSARMOS NATAL FUDENDO E ANO NOVO TRANSANDOOOOOO
+    </div>
+  </div>
 
 <script>
-const music=document.getElementById('music');
-function playMusic(){music.volume=.75;const p=music.play();if(p&&p.catch)p.catch(()=>{});}
-window.addEventListener('load',playMusic);
-document.addEventListener('pointerdown',playMusic,{once:true});
-document.addEventListener('keydown',playMusic,{once:true});
+  const musica = document.getElementById("musica");
+  const botaoAbrir = document.getElementById("abrir");
+  const inicio = document.getElementById("inicio");
+  const arvore = document.getElementById("arvore");
+  const segredoFundo = document.getElementById("segredoFundo");
+  const fecharSegredo = document.getElementById("fecharSegredo");
 
-const snow=document.getElementById('snow');
-for(let i=0;i<55;i++){
- const s=document.createElement('span');
- s.textContent=i%5===0?'❄':'•';
- s.style.left=Math.random()*100+'%';
- s.style.fontSize=(i%5===0?10+Math.random()*10:3+Math.random()*5)+'px';
- s.style.animationDuration=(7+Math.random()*11)+'s,'+(1+Math.random()*2)+'s';
- s.style.animationDelay=(-Math.random()*17)+'s,'+(-Math.random()*3)+'s';
- snow.appendChild(s);
-}
-document.getElementById('openButton').addEventListener('click',()=>{
- document.getElementById('openScreen').classList.add('leaving');
- document.body.classList.add('opened');
- playMusic();
-});
-const secret=document.getElementById('secret');
-document.getElementById('treeButton').addEventListener('click',()=>{
- secret.classList.toggle('show');
- playMusic();
-});
+  // Tenta iniciar a música assim que a página abre.
+  // Se o navegador bloquear, a primeira interação do visitante inicia o áudio.
+  function iniciarMusica() {
+    if (!musica) return;
+    musica.volume = 0.75;
+    const tentativa = musica.play();
+    if (tentativa && typeof tentativa.catch === "function") {
+      tentativa.catch(() => {});
+    }
+  }
+
+  window.addEventListener("load", iniciarMusica);
+  document.addEventListener("pointerdown", iniciarMusica, { once: true });
+  document.addEventListener("keydown", iniciarMusica, { once: true });
+
+  botaoAbrir.addEventListener("click", () => {
+    if (document.body.classList.contains("aberto")) return;
+
+    inicio.classList.add("saindo");
+    document.body.classList.add("aberto");
+    iniciarMusica();
+  });
+
+  arvore.addEventListener("click", () => {
+    segredoFundo.classList.add("visivel");
+    segredoFundo.setAttribute("aria-hidden", "false");
+    iniciarMusica();
+  });
+
+  function fecharMensagemSecreta() {
+    segredoFundo.classList.remove("visivel");
+    segredoFundo.setAttribute("aria-hidden", "true");
+  }
+
+  fecharSegredo.addEventListener("click", fecharMensagemSecreta);
+
+  segredoFundo.addEventListener("click", (evento) => {
+    if (evento.target === segredoFundo) fecharMensagemSecreta();
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") fecharMensagemSecreta();
+  });
 </script>
 </body>
 </html>
