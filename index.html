@@ -8,41 +8,37 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif}
-body{min-height:100svh;overflow:hidden;background:#17613c;color:#fff}
+body{min-height:100svh;overflow:hidden;background:#145d39;color:#fff}
 
-/* FUNDO EM COLAGEM ORGÂNICA — sem grade ou emendas retas */
-.background{position:fixed;inset:0;overflow:hidden;z-index:-5;background:
- radial-gradient(ellipse at 50% 48%,#a20d19 0%,#7c0c17 34%,transparent 65%),
- radial-gradient(ellipse at 8% 10%,#0b673b 0%,#176a3d 40%,transparent 68%),
- radial-gradient(ellipse at 94% 8%,#0d6b3c 0%,#176b3e 38%,transparent 67%),
- radial-gradient(ellipse at 8% 93%,#0b633a 0%,#17683e 40%,transparent 68%),
- radial-gradient(ellipse at 96% 92%,#0c653b 0%,#17683e 42%,transparent 68%),
- #8b1019}
-.photo{position:absolute;display:block;object-fit:cover;filter:saturate(1.13) contrast(1.04);opacity:.98}
-.photo.tl{left:-2%;top:-7%;width:39%;height:49%;object-position:center 42%;clip-path:polygon(0 0,100% 0,95% 78%,84% 86%,100% 100%,0 88%)}
-.photo.tr{right:-2%;top:-8%;width:41%;height:50%;object-position:center 43%;clip-path:polygon(7% 0,100% 0,100% 91%,15% 100%,0 84%)}
-.photo.bl{left:-3%;bottom:-8%;width:42%;height:51%;object-position:center 47%;clip-path:polygon(0 9%,88% 0,100% 17%,92% 100%,0 100%)}
-.photo.br{right:-3%;bottom:-8%;width:43%;height:53%;object-position:center 42%;clip-path:polygon(13% 0,100% 8%,100% 100%,0 100%,8% 18%)}
+/* FUNDO CONTÍNUO: as fotos se misturam pelas bordas, sem quadros */
+.background{position:fixed;inset:0;z-index:0;overflow:hidden;isolation:isolate;background:
+ radial-gradient(ellipse at 50% 50%,rgba(161,12,25,.88) 0%,rgba(145,10,24,.76) 30%,rgba(145,10,24,.22) 57%,transparent 73%),
+ radial-gradient(ellipse at 8% 8%,#08713e 0%,#12623b 52%,transparent 76%),
+ radial-gradient(ellipse at 94% 8%,#08713e 0%,#12623b 50%,transparent 76%),
+ radial-gradient(ellipse at 7% 95%,#08713e 0%,#12623b 52%,transparent 76%),
+ radial-gradient(ellipse at 95% 95%,#08713e 0%,#12623b 52%,transparent 76%),#17623b}
+.photo{position:absolute;display:block;object-fit:cover;opacity:.99;filter:saturate(1.08) contrast(1.02);pointer-events:none;
+ /* máscara suave: apaga as bordas para a imagem se fundir ao cenário */
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 62%,rgba(0,0,0,.48) 79%,transparent 100%);
+ mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 62%,rgba(0,0,0,.48) 79%,transparent 100%)}
+.photo.tl{left:-8%;top:-9%;width:59%;height:59%;object-position:center 42%}
+.photo.tr{right:-8%;top:-9%;width:61%;height:59%;object-position:center 43%}
+.photo.bl{left:-9%;bottom:-10%;width:61%;height:60%;object-position:center 47%}
+.photo.br{right:-9%;bottom:-10%;width:62%;height:62%;object-position:center 42%}
+/* Mancha natalina larga e difusa — não forma uma coluna */
+.red-center{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+ radial-gradient(ellipse 57% 74% at 50% 51%,rgba(174,9,25,.70) 0%,rgba(155,8,22,.52) 39%,rgba(151,8,21,.18) 66%,transparent 100%),
+ linear-gradient(125deg,transparent 0 37%,rgba(183,13,28,.20) 45%,rgba(183,13,28,.18) 56%,transparent 65%)}
+.tint{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 34%,rgba(7,18,10,.16) 100%)}
 
-/* Mancha vermelha central com bordas irregulares, como no esboço */
-.red-center{position:absolute;inset:-8% 25% -8% 25%;background:
- radial-gradient(ellipse at 50% 50%,rgba(177,12,27,.97) 0%,rgba(153,8,23,.94) 55%,rgba(153,8,23,.0) 78%),
- repeating-linear-gradient(8deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px);
- clip-path:polygon(15% 0,85% 0,82% 8%,91% 15%,85% 24%,100% 33%,90% 42%,96% 52%,88% 62%,100% 72%,86% 81%,91% 92%,78% 100%,18% 100%,22% 92%,8% 83%,14% 72%,0 62%,11% 52%,3% 42%,15% 31%,5% 21%,18% 12%);
- opacity:.96}
-.snowbank{position:absolute;height:13%;left:-5%;right:-5%;background:rgba(255,250,238,.88);filter:drop-shadow(0 -5px 5px rgba(255,255,255,.22));}
-.snowbank.top{top:33%;clip-path:polygon(0 28%,7% 20%,14% 35%,21% 23%,29% 44%,38% 35%,46% 52%,54% 36%,63% 48%,72% 25%,81% 39%,90% 20%,100% 35%,100% 100%,0 100%)}
-.snowbank.bottom{bottom:14%;height:8%;clip-path:polygon(0 38%,9% 25%,18% 42%,28% 23%,37% 42%,48% 24%,59% 43%,69% 25%,80% 45%,90% 23%,100% 39%,100% 100%,0 100%);opacity:.75}
-.tint{position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(7,18,10,.20) 100%);}
-
-/* Neve brilhante espalhada */
-.snow{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+/* Neve pequena e brilhante */
+.snow{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .snow span{position:absolute;top:-10vh;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #e9fbff;opacity:0;animation:fall linear infinite,twinkle ease-in-out infinite alternate}
-@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.85}100%{transform:translateY(112vh) translateX(25px) rotate(180deg);opacity:0}}
+@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.8}100%{transform:translateY(112vh) translateX(25px) rotate(180deg);opacity:0}}
 @keyframes twinkle{from{filter:brightness(.65)}to{filter:brightness(1.6)}}
 
 /* Floco central */
-.open-screen{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding-top:7vh;transition:opacity .6s,visibility .6s}
+.open-screen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
 .open-button{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:12px 24px;text-shadow:0 0 9px #fff,0 0 23px #69dfff}
 .snowflake{font-size:clamp(100px,17vw,165px);line-height:1;filter:drop-shadow(0 0 8px #b9f5ff) drop-shadow(0 0 22px #46cfff);animation:glow 2s ease-in-out infinite}
 .open-word{font-size:clamp(30px,4vw,43px);font-weight:800;letter-spacing:.5px}
@@ -52,9 +48,9 @@ body{min-height:100svh;overflow:hidden;background:#17613c;color:#fff}
 @keyframes flake-down{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(70vh) rotate(180deg) scale(.35);opacity:0}}
 body.opened .open-screen{opacity:0;visibility:hidden;pointer-events:none}
 
-/* Cartão natalino central */
-.card-wrap{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:105px 14px 24px;pointer-events:none}
-.card{position:relative;width:min(545px,94vw);max-height:min(69svh,680px);overflow:auto;padding:29px 28px 22px;text-align:center;border:3px solid #ff4548;border-radius:23px;background:linear-gradient(145deg,rgba(35,4,7,.96),rgba(54,5,8,.95));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 13px #ff4242,0 0 28px rgba(255,20,32,.9),inset 0 0 22px rgba(255,40,45,.12);transform:translateY(115vh);opacity:0;transition:transform 1.05s cubic-bezier(.18,.78,.22,1),opacity .65s;scrollbar-width:thin;scrollbar-color:#e84a4d transparent;pointer-events:auto}
+/* Cartão */
+.card-wrap{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:24px 14px;pointer-events:none}
+.card{position:relative;width:min(545px,94vw);max-height:min(78svh,680px);overflow:auto;padding:29px 28px 22px;text-align:center;border:3px solid #ff4548;border-radius:23px;background:linear-gradient(145deg,rgba(35,4,7,.96),rgba(54,5,8,.95));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 13px #ff4242,0 0 28px rgba(255,20,32,.9),inset 0 0 22px rgba(255,40,45,.12);transform:translateY(115vh);opacity:0;transition:transform 1.05s cubic-bezier(.18,.78,.22,1),opacity .65s;scrollbar-width:thin;scrollbar-color:#e84a4d transparent;pointer-events:auto}
 .card:before{content:"";position:absolute;top:-5px;left:12px;right:12px;height:17px;background:#fffaf0;border-radius:50%;filter:drop-shadow(0 2px 2px #9b171c);clip-path:polygon(0 45%,5% 20%,10% 43%,16% 12%,23% 43%,31% 15%,39% 43%,48% 10%,56% 42%,64% 13%,72% 44%,80% 12%,88% 42%,95% 17%,100% 40%,100% 100%,0 100%)}
 .card:after{content:"❄                         ❄";white-space:pre;position:absolute;left:10px;right:10px;top:43%;font-size:18px;color:#fff;text-shadow:0 0 8px #fff;pointer-events:none;opacity:.9}
 .card p{font-size:clamp(15px,1.6vw,18px);line-height:1.42;margin:8px 0 14px}
@@ -64,31 +60,31 @@ body.opened .open-screen{opacity:0;visibility:hidden;pointer-events:none}
 body.opened .card{transform:translateY(0);opacity:1}
 body.opened .card-wrap{pointer-events:auto}
 
-/* Árvore discreta; balão só aparece depois do toque */
+/* Árvore discreta; mensagem secreta somente depois do clique */
 .tree-button{position:fixed;right:12px;bottom:9px;z-index:8;border:0;background:transparent;padding:0;font-size:clamp(43px,6vw,64px);line-height:1;cursor:pointer;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8));-webkit-tap-highlight-color:transparent}
 .secret{position:fixed;right:16px;bottom:82px;z-index:9;width:min(235px,65vw);padding:17px 15px;border:2px solid #ff303b;border-radius:23px;background:rgba(25,2,5,.96);box-shadow:0 0 13px #ff303b,0 0 24px rgba(255,20,30,.75);text-align:center;font-size:clamp(13px,1.4vw,16px);font-weight:800;line-height:1.35;opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:.25s}
 .secret:after{content:"";position:absolute;right:22px;bottom:-12px;width:20px;height:20px;background:#190205;border-right:2px solid #ff303b;border-bottom:2px solid #ff303b;transform:rotate(45deg)}
 .secret.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 
 @media(max-width:650px){
- .photo.tl{left:-8%;top:-3%;width:58%;height:36%;clip-path:polygon(0 0,100% 0,94% 78%,78% 88%,100% 100%,0 88%)}
- .photo.tr{right:-8%;top:-3%;width:59%;height:36%;clip-path:polygon(8% 0,100% 0,100% 88%,19% 100%,0 80%)}
- .photo.bl{left:-9%;bottom:-4%;width:60%;height:38%;clip-path:polygon(0 12%,88% 0,100% 17%,90% 100%,0 100%)}
- .photo.br{right:-9%;bottom:-4%;width:61%;height:40%;clip-path:polygon(13% 0,100% 9%,100% 100%,0 100%,8% 18%)}
- .red-center{inset:-5% 14% -5% 14%;clip-path:polygon(16% 0,85% 0,82% 9%,93% 18%,86% 29%,100% 40%,88% 51%,96% 62%,86% 73%,98% 84%,80% 100%,18% 100%,21% 91%,5% 82%,15% 70%,0 60%,12% 49%,3% 38%,16% 27%,6% 17%)}
- .snowbank.top{top:32%;height:10%}
- .snowbank.bottom{bottom:11%;height:7%}
- .open-screen{padding-top:5vh}
+ .photo.tl{left:-17%;top:-8%;width:83%;height:57%;object-position:center 42%}
+ .photo.tr{right:-17%;top:-8%;width:84%;height:57%;object-position:center 43%}
+ .photo.bl{left:-18%;bottom:-10%;width:85%;height:59%;object-position:center 47%}
+ .photo.br{right:-18%;bottom:-10%;width:86%;height:61%;object-position:center 42%}
+ .red-center{background:
+  radial-gradient(ellipse 83% 67% at 50% 50%,rgba(174,9,25,.48) 0%,rgba(155,8,22,.34) 40%,rgba(151,8,21,.10) 68%,transparent 100%),
+  linear-gradient(125deg,transparent 0 34%,rgba(183,13,28,.13) 45%,rgba(183,13,28,.12) 56%,transparent 68%)}
+ .open-screen{align-items:center}
  .snowflake{font-size:clamp(90px,24vw,135px)}
- .card-wrap{padding:125px 12px 65px}
- .card{width:min(540px,96vw);max-height:65svh;padding:25px 17px 18px;border-radius:20px}
+ .card-wrap{padding:18px 12px 62px}
+ .card{width:min(540px,96vw);max-height:76svh;padding:25px 17px 18px;border-radius:20px}
  .card p{font-size:clamp(14px,3.8vw,17px);line-height:1.36;margin:7px 0 10px}
  .card .proposal{font-size:clamp(18px,4.8vw,22px)}
  .card .question{font-size:22px}
  .tree-button{right:8px;bottom:7px;font-size:48px}
  .secret{right:12px;bottom:69px;width:min(210px,62vw);font-size:12px;padding:13px 11px}
 }
-@media(max-height:650px){.card-wrap{padding-top:80px}.card{max-height:73svh;padding-top:22px}.card p{line-height:1.28;margin:6px 0 8px}}
+@media(max-height:650px){.card-wrap{padding-top:12px}.card{max-height:82svh;padding-top:22px}.card p{line-height:1.28;margin:6px 0 8px}}
 </style>
 </head>
 <body>
@@ -98,8 +94,6 @@ body.opened .card-wrap{pointer-events:auto}
  <img class="photo bl" src="natal2.jpg" alt="">
  <img class="photo br" src="natal4.jpg" alt="">
  <div class="red-center"></div>
- <div class="snowbank top"></div>
- <div class="snowbank bottom"></div>
 </div>
 <div class="tint"></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
