@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123f2b">
+<title>Um Natal para Sarah ♡</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: hidden;
+    color: #fff;
+    background: #123f2b;
+  }
+
+  /* Fundo formado pelas quatro imagens originais */
+  .fundo {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .fundo img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    filter: saturate(1.08);
+  }
+
+  .fundo img:nth-child(1) { object-position: center 42%; }
+  .fundo img:nth-child(2) { object-position: center 48%; }
+  .fundo img:nth-child(3) { object-position: center 45%; }
+  .fundo img:nth-child(4) { object-position: center 40%; }
+
+  /* Une visualmente as imagens e melhora a leitura */
+  .fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(15, 20, 14, .10), rgba(7, 20, 13, .38)),
+      linear-gradient(135deg, rgba(9, 75, 43, .20), rgba(120, 0, 0, .20));
+    pointer-events: none;
+  }
+
+  .camada {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: rgba(10, 18, 12, .17);
+    pointer-events: none;
+  }
+
+  /* Pequenos brilhos discretos no cenário */
+  .brilho {
+    position: fixed;
+    z-index: -1;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff8d8;
+    box-shadow: 0 0 9px 3px rgba(255, 255, 220, .55);
+    opacity: .75;
+    animation: piscar 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .brilho:nth-of-type(1) { top: 13%; left: 12%; }
+  .brilho:nth-of-type(2) { top: 25%; right: 16%; animation-delay: .7s; }
+  .brilho:nth-of-type(3) { bottom: 24%; left: 21%; animation-delay: 1.2s; }
+  .brilho:nth-of-type(4) { bottom: 15%; right: 30%; animation-delay: .3s; }
+  .brilho:nth-of-type(5) { top: 48%; left: 5%; animation-delay: 1.6s; }
+
+  @keyframes piscar {
+    from { opacity: .25; transform: scale(.65); }
+    to { opacity: .95; transform: scale(1.45); }
+  }
+
+  .inicio {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 5;
+    transition: opacity .7s ease, visibility .7s ease;
+  }
+
+  .botao-abrir {
+    border: 0;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 20px;
+    text-shadow: 0 0 10px #baf4ff, 0 0 25px #7deaff, 0 2px 4px #153c4a;
+    animation: flocoBrilha 2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .simbolo-neve {
+    font-family: Arial, sans-serif;
+    font-size: clamp(76px, 19vw, 130px);
+    line-height: .95;
+    filter: drop-shadow(0 0 8px #b9f4ff) drop-shadow(0 0 19px #6edfff);
+  }
+
+  .palavra-abra {
+    font-family: Arial, sans-serif;
+    font-size: clamp(25px, 6vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  @keyframes flocoBrilha {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.07); filter: brightness(1.3); }
+  }
+
+  .inicio.saindo {
+    pointer-events: none;
+  }
+
+  .inicio.saindo .botao-abrir {
+    animation: neveDesce 1.15s cubic-bezier(.45, 0, .8, .35) forwards;
+  }
+
+  @keyframes neveDesce {
+    0% { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+    65% { opacity: 1; }
+    100% { transform: translateY(65vh) rotate(160deg) scale(.45); opacity: 0; }
+  }
+
+  .cartao-area {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 15px 80px;
+    pointer-events: none;
+  }
+
+  .cartao {
+    width: min(590px, 100%);
+    max-height: min(78svh, 760px);
+    overflow-y: auto;
+    padding: 28px 25px 25px;
+    color: #fffaf0;
+    text-align: center;
+    background:
+      linear-gradient(rgba(43, 5, 8, .94), rgba(35, 5, 8, .94));
+    border: 2px solid #e63b39;
+    border-radius: 25px;
+    box-shadow:
+      0 0 0 4px rgba(255, 235, 205, .28),
+      0 0 22px rgba(255, 45, 45, .8),
+      inset 0 0 22px rgba(255, 70, 55, .14);
+    transform: translateY(120vh);
+    opacity: 0;
+    transition:
+      transform 1.05s cubic-bezier(.18, .78, .22, 1),
+      opacity .7s ease;
+    pointer-events: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c83a35 transparent;
+  }
+
+  .cartao::before {
+    content: "❄";
+    display: block;
+    color: #fff;
+    font-size: 27px;
+    margin: -7px 0 9px;
+    text-shadow: 0 0 10px #b9f4ff;
+  }
+
+  .cartao h1 {
+    margin: 0 0 17px;
+    color: #ff7774;
+    font-size: clamp(23px, 5vw, 31px);
+  }
+
+  .cartao p {
+    margin: 0 0 14px;
+    font-size: clamp(16px, 3.8vw, 19px);
+    line-height: 1.48;
+  }
+
+  .cartao .pedido {
+    color: #ff777e;
+    font-size: clamp(19px, 4.5vw, 25px);
+    font-weight: bold;
+    line-height: 1.3;
+  }
+
+  .cartao .final {
+    margin: 17px 0 0;
+    color: #ff777e;
+    font-size: clamp(23px, 5vw, 29px);
+    font-weight: bold;
+  }
+
+  body.aberto .cartao {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  body.aberto .cartao-area {
+    pointer-events: auto;
+  }
+
+  body.aberto .inicio {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Árvore discreta: não há texto indicando que é um botão */
+  .arvore-secreta {
+    position: fixed;
+    right: max(13px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 8;
+    width: 58px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 55px;
+    line-height: 1;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.75));
+    transition: transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .arvore-secreta:active { transform: scale(.88); }
+
+  .segredo-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+
+  .segredo-fundo.visivel {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .segredo {
+    position: relative;
+    width: min(390px, 100%);
+    padding: 27px 22px;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: clamp(20px, 5vw, 25px);
+    font-weight: 800;
+    line-height: 1.4;
+    background: linear-gradient(145deg, #3b080b, #160608);
+    border: 2px solid #ff3434;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 35, 35, .8);
+    animation: aparecer .35s ease both;
+  }
+
+  .fechar-segredo {
+    position: absolute;
+    top: 5px;
+    right: 11px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  @keyframes aparecer {
+    from { transform: scale(.82); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .fundo { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .fundo img { min-height: 0; }
+    .cartao-area { padding: 16px 12px 75px; }
+    .cartao { max-height: 78svh; padding: 23px 17px 21px; border-radius: 21px; }
+    .arvore-secreta { width: 50px; height: 62px; font-size: 48px; }
+  }
+
+  @media (max-height: 650px) {
+    .cartao { max-height: 82svh; padding-top: 17px; padding-bottom: 17px; }
+    .cartao p { line-height: 1.35; margin-bottom: 10px; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="fundo" aria-hidden="true">
+    <img src="natal.jpg" alt="">
+    <img src="natal2.jpg" alt="">
+    <img src="natal3.jpg" alt="">
+    <img src="natal4.jpg" alt="">
+  </div>
+  <div class="camada" aria-hidden="true"></div>
+
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+  <span class="brilho" aria-hidden="true"></span>
+
+  <audio id="musica" src="musicanatal.m4a" loop preload="auto"></audio>
+
+  <main>
+    <section class="inicio" id="inicio">
+      <button class="botao-abrir" id="abrir" type="button" aria-label="Abrir mensagem de Natal">
+        <span class="simbolo-neve">❄️</span>
+        <span class="palavra-abra">Abra</span>
+      </button>
+    </section>
+
+    <section class="cartao-area" aria-live="polite">
+      <article class="cartao" id="cartao">
+        <h1>Feliz Natal ❤️</h1>
+
+        <p>
+          A meta é fazer com que você esteja com um semblante tão bom, mas tão bom,
+          que quando alguma pessoa perguntar por que vc é assim, outras pessoas
+          saberem a resposta: "Ela casou".
+        </p>
+
+        <p>
+          Todos os dias irei te fazer super feliz, irei buscar água para você de
+          madrugada e esperarei você notar que eu deitei na cama sem ligar o ventilador.
+        </p>
+
+        <p class="pedido">
+          Então casa comigo Sarah Isabel, vamos ter a Diana primeiramente.
+        </p>
+
+        <p>
+          Prometo te dar todas as batatas temperadas que você quiser, como também
+          prometo deixar vc ser a conchinha menor (as vezes).
+        </p>
+
+        <p class="final">O que me diz? ❤️</p>
+      </article>
+    </section>
+  </main>
+
+  <button class="arvore-secreta" id="arvore" type="button" aria-label="Árvore de Natal">🎄</button>
+
+  <div class="segredo-fundo" id="segredoFundo" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="segredo">
+      <button class="fechar-segredo" id="fecharSegredo" type="button" aria-label="Fechar">×</button>
+      DEIXA EU IR DIA 24 PARA PASSARMOS NATAL FUDENDO E ANO NOVO TRANSANDOOOOOO
+    </div>
+  </div>
+
+<script>
+  const musica = document.getElementById("musica");
+  const botaoAbrir = document.getElementById("abrir");
+  const inicio = document.getElementById("inicio");
+  const arvore = document.getElementById("arvore");
+  const segredoFundo = document.getElementById("segredoFundo");
+  const fecharSegredo = document.getElementById("fecharSegredo");
+
+  // Tenta iniciar a música assim que a página abre.
+  // Se o navegador bloquear, a primeira interação do visitante inicia o áudio.
+  function iniciarMusica() {
+    if (!musica) return;
+    musica.volume = 0.75;
+    const tentativa = musica.play();
+    if (tentativa && typeof tentativa.catch === "function") {
+      tentativa.catch(() => {});
+    }
+  }
+
+  window.addEventListener("load", iniciarMusica);
+  document.addEventListener("pointerdown", iniciarMusica, { once: true });
+  document.addEventListener("keydown", iniciarMusica, { once: true });
+
+  botaoAbrir.addEventListener("click", () => {
+    if (document.body.classList.contains("aberto")) return;
+
+    inicio.classList.add("saindo");
+    document.body.classList.add("aberto");
+    iniciarMusica();
+  });
+
+  arvore.addEventListener("click", () => {
+    segredoFundo.classList.add("visivel");
+    segredoFundo.setAttribute("aria-hidden", "false");
+    iniciarMusica();
+  });
+
+  function fecharMensagemSecreta() {
+    segredoFundo.classList.remove("visivel");
+    segredoFundo.setAttribute("aria-hidden", "true");
+  }
+
+  fecharSegredo.addEventListener("click", fecharMensagemSecreta);
+
+  segredoFundo.addEventListener("click", (evento) => {
+    if (evento.target === segredoFundo) fecharMensagemSecreta();
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") fecharMensagemSecreta();
+  });
+</script>
+</body>
+      </html>
+      
